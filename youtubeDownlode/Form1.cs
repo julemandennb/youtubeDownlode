@@ -1,22 +1,23 @@
-﻿using System;
+﻿using CheckUpdate;
+using Microsoft.WindowsAPICodePack.Dialogs;
+using Newtonsoft.Json;
+using Profil;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Dynamic;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 using YoutubeExplode;
-using YoutubeExplode.Converter;
-using Profil;
-using Microsoft.WindowsAPICodePack.Dialogs;
 using YoutubeExplode.Common;
-using System.Net;
-using System.Dynamic;
-using Newtonsoft.Json;
-using CheckUpdate;
+using YoutubeExplode.Converter;
 
 namespace youtubeDownlode
 {
@@ -110,12 +111,19 @@ namespace youtubeDownlode
 
         private async Task GetInfoAsync(string url)
         {
+            try
+            {
 
                 var video = await youtube.Videos.GetAsync(url);
                 string name = video.Title;
                 name = name.Replace(" ", "_").Replace(":", "").Replace("|", "").Replace("*", "").Replace("/", "").Replace(@"\", "").Replace("\"", "").Replace("'", "");
 
                 getVideo(url, name);
+            } catch(Exception ex)
+            {
+                System.IO.File.WriteAllText(user.GetSetpath +"errorYotube.txt", ex.ToString());
+                this.listBoxVideo.Items.Add("Error");
+            }
         }
 
         private async void getVideo(string url,string name)
