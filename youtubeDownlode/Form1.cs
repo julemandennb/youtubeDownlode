@@ -113,6 +113,7 @@ namespace youtubeDownlode
         {
             try
             {
+                this.loadingText.Visible = true;
 
                 var video = await youtube.Videos.GetAsync(url);
                 string name = video.Title;
@@ -123,6 +124,7 @@ namespace youtubeDownlode
             {
                 System.IO.File.WriteAllText(user.GetSetpath +"errorYotube.txt", ex.ToString());
                 this.listBoxVideo.Items.Add("Error");
+                this.loadingText.Visible = false;
             }
         }
 
@@ -140,15 +142,21 @@ namespace youtubeDownlode
             {
                 System.IO.File.WriteAllText(user.GetSetpath + name + "errorYotube.txt", ex.ToString());
                 this.listBoxVideo.Items.Add(name + " Error");
-                
+                this.loadingText.Visible = false;
+
             }
             finally
             {
 
                 if (IsOn >= ListNr)
                 {
+                    this.loadingText.Visible = false;
                     this.listBoxVideo.Items.Add("done");
                     MessageBox.Show("Alle er download");
+                }
+                else if (ListNr == 1)
+                {
+                    this.loadingText.Visible = false;
                 }
                 else
                 {

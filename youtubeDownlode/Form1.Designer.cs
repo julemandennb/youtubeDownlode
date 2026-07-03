@@ -39,6 +39,7 @@ namespace youtubeDownlode
             this.labelPAHT = new System.Windows.Forms.Label();
             this.listBoxVideo = new System.Windows.Forms.ListBox();
             this.labelVR = new System.Windows.Forms.Label();
+            this.loadingText = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // textBoxUrl
@@ -134,11 +135,25 @@ namespace youtubeDownlode
             this.labelVR.TabIndex = 10;
             this.labelVR.Text = "VR";
             // 
+            // loadingText
+            // 
+            this.loadingText.AutoSize = true;
+            this.loadingText.BackColor = System.Drawing.SystemColors.Control;
+            this.loadingText.Font = new System.Drawing.Font("Microsoft Sans Serif", 68F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.loadingText.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
+            this.loadingText.Location = new System.Drawing.Point(12, 35);
+            this.loadingText.Name = "loadingText";
+            this.loadingText.Size = new System.Drawing.Size(330, 78);
+            this.loadingText.TabIndex = 11;
+            this.loadingText.Text = "loading ...";
+            this.loadingText.Visible = false;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(589, 294);
+            this.Controls.Add(this.loadingText);
             this.Controls.Add(this.labelVR);
             this.Controls.Add(this.listBoxVideo);
             this.Controls.Add(this.labelPAHT);
@@ -173,6 +188,7 @@ namespace youtubeDownlode
         private System.Windows.Forms.Label labelPAHT;
         private System.Windows.Forms.ListBox listBoxVideo;
         private System.Windows.Forms.Label labelVR;
+        private System.Windows.Forms.Label loadingText;
     }
 }
 
