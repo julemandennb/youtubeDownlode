@@ -38,6 +38,7 @@ namespace youtubeDownlode
             handler.UseCookies = false;
 
             youtube = new YoutubeClient(httpClient);
+            //youtube = new YoutubeClient();
 
             user = new User().GetUser();
 
@@ -133,10 +134,18 @@ namespace youtubeDownlode
 
             try
             {
+
+
                 await youtube.Videos.DownloadAsync(url, user.GetSetpath + name + FileType);
 
                 this.listBoxVideo.Items.Add(name + " Done");
 
+            }
+            catch (YoutubeExplode.Exceptions.VideoUnavailableException ex)
+            {
+                System.IO.File.WriteAllText(user.GetSetpath + name + "errorYotube.txt", ex.ToString());
+                this.listBoxVideo.Items.Add(name + " - Video unavailable");
+                this.loadingText.Visible = false;
             }
             catch (Exception ex)
             {
