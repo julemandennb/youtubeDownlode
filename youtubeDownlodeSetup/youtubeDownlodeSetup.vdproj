@@ -50,6 +50,14 @@
             "PrerequisitesLocation" = "2:1"
             "Url" = "8:"
             "ComponentsUrl" = "8:"
+                "Items"
+                {
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.7.2"
+                    {
+                    "Name" = "8:Microsoft .NET Framework 4.7.2 (x86 and x64)"
+                    "ProductCode" = "8:.NETFramework,Version=v4.7.2"
+                    }
+                }
             }
         }
         "Release"
@@ -74,6 +82,14 @@
             "PrerequisitesLocation" = "2:1"
             "Url" = "8:"
             "ComponentsUrl" = "8:"
+                "Items"
+                {
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.7.2"
+                    {
+                    "Name" = "8:Microsoft .NET Framework 4.7.2 (x86 and x64)"
+                    "ProductCode" = "8:.NETFramework,Version=v4.7.2"
+                    }
+                }
             }
         }
     }
@@ -181,9 +197,9 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:youtubeDownlodeSetup"
+        "ProductName" = "8:youtubeDownlode"
         "ProductCode" = "8:{6E53D732-C1D8-45BF-AC0F-BD69A4DADF09}"
-        "PackageCode" = "8:{9CDBCFDC-CB65-4B23-8B4C-F4DFD9B980CE}"
+        "PackageCode" = "8:{5B17040D-9BE3-4BFD-9B36-4E6C65EBD64B}"
         "UpgradeCode" = "8:{9449F01F-B33C-43B2-8AD4-79556DA52354}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
@@ -194,7 +210,7 @@
         "Manufacturer" = "8:julemandennb"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
-        "Title" = "8:youtubeDownlodeSetup"
+        "Title" = "8:youtubeDownlode"
         "Subject" = "8:"
         "ARPCONTACT" = "8:julemandennb"
         "Keywords" = "8:"
@@ -732,7 +748,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_05EB150C5BE442068D12B089F53D80BB"
             {
-            "SourcePath" = "8:..\\YoutubeDownloader\\obj\\Debug\\net10.0-windows\\apphost.exe"
+            "SourcePath" = "8:..\\YoutubeDownloader\\obj\\x64\\Debug\\net10.0-windows\\apphost.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_8235A77DB2C148918FD7AD2BCE3981A5"

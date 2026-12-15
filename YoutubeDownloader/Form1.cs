@@ -3,6 +3,7 @@ using GithubCheck;
 using GithubCheck.Model;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using System.Diagnostics;
+using System.Reflection;
 using System.Security.Policy;
 using YoutubeDownloader.Model;
 
@@ -25,11 +26,11 @@ namespace YoutubeDownloader
             _User = new User().GetUser();
 
             this.labelPAHT.Text = _User.GetSetpath;
-            this.labelVR.Text = "VR:" + ProductVersion.ToString();
+            this.labelVR.Text = "VR:" + Assembly.GetExecutingAssembly().GetName().Version;
 
             _CheckUpdate = new CheckUpdate("youtubeDownlode", "julemandennb", "youtubeDownlode");
 
-            //this.lastReleases();
+            this.lastReleases();
 
         }
 
@@ -39,7 +40,7 @@ namespace YoutubeDownloader
 
             int onlineVR = Convert.ToInt32(releaseObj.Name.Replace(".", "").Replace(",", ""));
 
-            int localVR = Convert.ToInt32(ProductVersion.ToString().Replace(".", "").Replace(",", ""));
+            int localVR = Convert.ToInt32(Assembly.GetExecutingAssembly().GetName().Version.ToString().Replace(".", "").Replace(",", ""));
 
             if (onlineVR > localVR)
             {
