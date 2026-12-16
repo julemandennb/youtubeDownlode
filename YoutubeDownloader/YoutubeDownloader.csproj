@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="YoutubeDownloaderIcon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WindowsAPICodePack" Version="8.0.15.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Downloader\Downloaders.csproj" />
+    <ProjectReference Include="..\GithubCheck\GithubCheck.csproj" />
+  </ItemGroup>
+
+    <PropertyGroup>
+		<AssemblyTitle>YoutubeDownloader</AssemblyTitle>
+		<AssemblyProduct>YoutubeDownloader</AssemblyProduct>
+	    <AssemblyVersion>3.0.0.0</AssemblyVersion>
+	    <FileVersion>3.0.0.0</FileVersion>
+	    <InformationalVersion>3.0.0</InformationalVersion>
+		<Authors>Julemandennb</Authors>
+		<Title>YoutubeDownloader</Title>
+		<Description>To downLoade Youtube video/mp3</Description>
+		<PackageProjectUrl>https://github.com/julemandennb/youtubeDownlode</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/julemandennb/youtubeDownlode</RepositoryUrl>
+		<PackageTags>csharp;youtube</PackageTags>
+		<ApplicationIcon>YoutubeDownloaderIcon.ico</ApplicationIcon>
+    </PropertyGroup>
+
+</Project>
