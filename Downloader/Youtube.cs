@@ -31,7 +31,6 @@ namespace Downloaders
 
         public async Task OneItme(string url, bool Ismp4, bool getName = false)
         {
-
             string fileName =  await GetVideoTitle(url, Ismp4, getName);
 
             await Download(url, fileName);
@@ -58,6 +57,8 @@ namespace Downloaders
                     {
                         name = video.Id.Value;
                     }
+
+                    name = SanitizeFileName(name);
 
                     name += Ismp4 ? ".mp4" : ".mp3";
 
@@ -87,7 +88,7 @@ namespace Downloaders
             {
                 var video = await _YoutubeClient.Videos.GetAsync(videoUrl);
                 name = video.Title;
-                name = name.Replace(" ", "_").Replace(":", "").Replace("|", "").Replace("*", "").Replace("/", "").Replace(@"\", "").Replace("\"", "").Replace("'", "");
+                
             }
             else
             {
@@ -96,9 +97,19 @@ namespace Downloaders
                 else
                     name = videoUrl;
             }
-
+            name = SanitizeFileName(name);
             name += Ismp4 ? ".mp4" : ".mp3";
             return name;
+        }
+
+        private string SanitizeFileName(string fileName)
+        {
+            fileName = fileName.Replace(" ", "_").Replace(":", "").Replace("|", "").Replace("*", "").Replace("/", "").Replace(@"\", "").Replace("\"", "").Replace("'", "");
+            foreach (char c in Path.GetInvalidFileNameChars())
+            {
+                fileName = fileName.Replace(c.ToString(), "");
+            }
+            return fileName;
         }
 
         private async Task Download(string videoUrl,string fileName)
@@ -112,13 +123,14 @@ namespace Downloaders
             }
             catch (YoutubeExplode.Exceptions.VideoUnavailableException ex)
             {
-                UpdateStatus(fileName, "Error on YoutubeExplode", "Failed");
                 ErrorStatus(fileName, "VideoUnavailableException", ex.Message);
+                UpdateStatus(fileName, "Error on YoutubeExplode", "Failed");
             }
             catch (Exception ex)
             {
-                UpdateStatus(fileName, "Error!", "Failed");
+               
                 ErrorStatus(fileName, "Exception", ex.Message);
+                UpdateStatus(fileName, "Error!", "Failed");
 
             }
         }

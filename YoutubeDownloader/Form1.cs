@@ -90,6 +90,7 @@ namespace YoutubeDownloader
                             foreach (var error in ErrorTexts)
                             {
                                 writer.WriteLine($"File: {error.FileName}, Error Type: {error.ErrorType}, Message: {error.ErrorText}");
+                                writer.WriteLine("\n");
                             }
                         }
                         MessageBox.Show($"Error details saved to {errorFilePath}");

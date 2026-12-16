@@ -1,54 +1,67 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net.Http.Json;
-using System.Text;
+﻿
+using System;
+using System.IO;
 using System.Text.Json;
 
 namespace YoutubeDownloader
 {
     internal class User
     {
-        string path = "";
+        private string path = "";
+
+        private static readonly string UserFile =
+            Path.Combine(
+                Environment.GetFolderPath(
+                    Environment.SpecialFolder.ApplicationData),
+                "YoutubeDownloader",
+                "UserProfilInfo.json"
+            );
 
         public User()
         {
-            path = Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
+            path = Environment.GetFolderPath(
+                Environment.SpecialFolder.MyVideos);
         }
 
         public string GetSetpath
         {
-            get { return path + "\\"; }
+            get
+            {
+                return path.TrimEnd('\\', '/') +
+                       Path.DirectorySeparatorChar;
+            }
             set
             {
-
-                path = value;
+                path = value.TrimEnd('\\', '/');
                 Save();
-
             }
         }
 
         public User GetUser()
         {
-            User user = new User();
+            if (!File.Exists(UserFile))
+                return new User();
 
-            if (File.Exists("UserProfilInfo.json"))
-            {
-                string json = File.ReadAllText("UserProfilInfo.json");
-                if(!string.IsNullOrEmpty(json))
-                {
-                    user = JsonSerializer.Deserialize<User>(json);
-                }
-            }
+            string json = File.ReadAllText(UserFile);
 
-            return user;
+            if (string.IsNullOrWhiteSpace(json))
+                return new User();
+
+            return JsonSerializer.Deserialize<User>(json)
+                   ?? new User();
         }
-
 
         public void Save()
         {
-            
-            File.WriteAllText("UserProfilInfo.json", JsonSerializer.Serialize(this));
-        }
+            string? directory = Path.GetDirectoryName(UserFile);
 
+            if (!string.IsNullOrEmpty(directory))
+                Directory.CreateDirectory(directory);
+
+            File.WriteAllText(
+                UserFile,
+                JsonSerializer.Serialize(this)
+            );
+        }
     }
 }

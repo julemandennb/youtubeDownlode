@@ -29,6 +29,7 @@ namespace YoutubeDownloader
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             textBoxUrl = new TextBox();
             Id = new Label();
             buttonVideo = new Button();
@@ -245,6 +246,7 @@ namespace YoutubeDownloader
             Controls.Add(buttonVideo);
             Controls.Add(Id);
             Controls.Add(textBoxUrl);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(4, 3, 4, 3);
             MaximizeBox = false;
             MaximumSize = new Size(703, 378);

@@ -25,6 +25,12 @@
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
+        "Entry"
+        {
+        "MsmKey" = "8:_AF5DF96B154E4E4CBA2525D6DA8C13C7"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
     }
     "Configurations"
     {
@@ -142,6 +148,26 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_AF5DF96B154E4E4CBA2525D6DA8C13C7"
+            {
+            "SourcePath" = "8:..\\YoutubeDownloader\\YoutubeDownloaderIcon.ico"
+            "TargetName" = "8:YoutubeDownloaderIcon.ico"
+            "Tag" = "8:"
+            "Folder" = "8:_8235A77DB2C148918FD7AD2BCE3981A5"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
         }
         "FileType"
         {
@@ -199,7 +225,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:youtubeDownlode"
         "ProductCode" = "8:{6E53D732-C1D8-45BF-AC0F-BD69A4DADF09}"
-        "PackageCode" = "8:{5B17040D-9BE3-4BFD-9B36-4E6C65EBD64B}"
+        "PackageCode" = "8:{2F003AC8-A26C-4BC0-9C8F-F3E0D53495A8}"
         "UpgradeCode" = "8:{9449F01F-B33C-43B2-8AD4-79556DA52354}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
@@ -330,7 +356,7 @@
             "Target" = "8:_05EB150C5BE442068D12B089F53D80BB"
             "Folder" = "8:_8F7619C6BB3B42B091865B3F0B77A077"
             "WorkingFolder" = "8:_8235A77DB2C148918FD7AD2BCE3981A5"
-            "Icon" = "8:"
+            "Icon" = "8:_AF5DF96B154E4E4CBA2525D6DA8C13C7"
             "Feature" = "8:"
             }
             "{970C0BB2-C7D0-45D7-ABFA-7EC378858BC0}:_C50E0E0DF2BB4715AF89A7B309EB5FCA"
@@ -344,7 +370,7 @@
             "Target" = "8:_05EB150C5BE442068D12B089F53D80BB"
             "Folder" = "8:_085F61038EBC41E9BD08C0627F06E738"
             "WorkingFolder" = "8:_8235A77DB2C148918FD7AD2BCE3981A5"
-            "Icon" = "8:"
+            "Icon" = "8:_AF5DF96B154E4E4CBA2525D6DA8C13C7"
             "Feature" = "8:"
             }
         }

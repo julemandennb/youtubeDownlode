@@ -10,6 +10,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="YoutubeDownloaderIcon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="WindowsAPICodePack" Version="8.0.15.2" />
   </ItemGroup>
 
@@ -30,6 +34,7 @@
 		<PackageProjectUrl>https://github.com/julemandennb/youtubeDownlode</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/julemandennb/youtubeDownlode</RepositoryUrl>
 		<PackageTags>csharp;youtube</PackageTags>
+		<ApplicationIcon>YoutubeDownloaderIcon.ico</ApplicationIcon>
     </PropertyGroup>
 
 </Project>
